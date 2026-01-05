@@ -1,0 +1,50 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: rgb(255, 240, 220);
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+}
+
+#game-wrapper {
+  position: relative;
+  width: 500px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  background-color: #3a3a3c;
+  transform: scale(2);
+
+  canvas {
+    image-rendering: pixelated;
+    z-index: 1;
+  }
+
+  .ui-border {
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    pointer-events: none;
+    border-radius: 2px;
+    z-index: 10;
+
+    /* Multiple backgrounds for top/bottom/left/right */
+    background: url("../assets/borders/border_horizontal.png") top repeat-x,
+      url("../assets/borders/border_horizontal.png") bottom repeat-x,
+      url("../assets/borders/border_vertical.png") left repeat-y,
+      url("../assets/borders/border_vertical.png") right repeat-y;
+    background-size: auto 3px, auto 3px, 3px auto, 3px auto;
+  }
+}
